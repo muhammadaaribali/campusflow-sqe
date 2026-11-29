@@ -29,7 +29,7 @@ Our group added the testing work.
 
 ## Setup
 
-You need Python 3.11, Node.js 20.19.x or later in the 20.x series, or Node.js 22.12 or newer, Google Chrome, Postman and Apache JMeter.
+You need Python 3.11, Node.js 22.12 or newer, Google Chrome, Postman and Apache JMeter.
 
 ### 1. Backend
 
