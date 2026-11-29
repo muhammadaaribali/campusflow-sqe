@@ -23,7 +23,7 @@ We automated three test cases from Task 1 using Selenium WebDriver with JavaScri
 ## 3. Execution log
 
 ```text
-CampusFlow Selenium tests - 11/29/2026, 10:07:39 PM
+CampusFlow Selenium tests - 11/29/2026, 10:37:06 PM
 PASS  TC-02  Register with an invalid email (negative)
 PASS  TC-08  Log in with a wrong password (negative)
 PASS  TC-09  Log in with correct details (positive)
