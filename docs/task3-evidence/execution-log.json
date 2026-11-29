@@ -1,0 +1,274 @@
+[
+  {
+    "id": "TC-01",
+    "startedAt": "Sun Nov 29 2026 21:33:23 GMT+0500 (Pakistan Standard Time)",
+    "observed": {
+      "path": "/login",
+      "emailFilled": "test.user@example.com",
+      "message": "Account created. Log in with your new password.",
+      "accountExists": true
+    },
+    "requests": [
+      "POST /register -> 200"
+    ],
+    "browser": "Chrome/158.0.8127.36"
+  },
+  {
+    "id": "TC-02",
+    "startedAt": "Sun Nov 29 2026 21:33:27 GMT+0500 (Pakistan Standard Time)",
+    "observed": {
+      "path": "/register",
+      "alert": "Please enter a valid email address",
+      "accountExists": false
+    },
+    "requests": [
+      "POST /register -> 422"
+    ],
+    "browser": "Chrome/158.0.8127.36"
+  },
+  {
+    "id": "TC-03",
+    "startedAt": "Sun Nov 29 2026 21:33:30 GMT+0500 (Pakistan Standard Time)",
+    "observed": {
+      "path": "/register",
+      "hint": "1 more characters needed",
+      "browserMessage": "Please lengthen this text to 8 characters or more (you are currently using 7 characters).",
+      "alert": "",
+      "accountExists": false
+    },
+    "requests": [],
+    "browser": "Chrome/158.0.8127.36"
+  },
+  {
+    "id": "TC-04",
+    "startedAt": "Sun Nov 29 2026 21:33:34 GMT+0500 (Pakistan Standard Time)",
+    "observed": {
+      "typedLength": 72,
+      "afterRegister": "/login",
+      "afterLogin": "/dashboard",
+      "accountExists": true
+    },
+    "requests": [
+      "POST /register -> 200",
+      "POST /login -> 200",
+      "GET /tasks -> 200",
+      "GET /me -> 200",
+      "GET /tasks -> 200",
+      "GET /me -> 200",
+      "GET /tasks -> 200",
+      "GET /me -> 200",
+      "GET /tasks -> 200",
+      "GET /me -> 200"
+    ],
+    "browser": "Chrome/158.0.8127.36"
+  },
+  {
+    "id": "TC-05",
+    "startedAt": "Sun Nov 29 2026 21:33:41 GMT+0500 (Pakistan Standard Time)",
+    "observed": {
+      "status": "422",
+      "body": "{\n  \"detail\": [\n    {\n      \"type\": \"string_too_long\",\n      \"loc\": [\n        \"body\",\n        \"password\"\n      ],\n      \"msg\": \"String should have at most 72 characters\",\n      \"input\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n      \"ctx\": {\n        \"max_length\": 72\n      }\n    }\n  ]\n}",
+      "accountExists": false
+    },
+    "requests": [
+      "POST /register -> 422"
+    ],
+    "browser": "Chrome/158.0.8127.36"
+  },
+  {
+    "id": "TC-06",
+    "startedAt": "Sun Nov 29 2026 21:33:45 GMT+0500 (Pakistan Standard Time)",
+    "observed": {
+      "path": "/login",
+      "alert": "",
+      "emailValidation": "Please include an '@' in the email address. 'student.example.com' is missing an '@'."
+    },
+    "requests": [],
+    "browser": "Chrome/158.0.8127.36"
+  },
+  {
+    "id": "TC-07",
+    "startedAt": "Sun Nov 29 2026 21:33:48 GMT+0500 (Pakistan Standard Time)",
+    "observed": {
+      "path": "/login",
+      "alert": "Invalid email or password",
+      "emailValidation": ""
+    },
+    "requests": [
+      "POST /login -> 401"
+    ],
+    "browser": "Chrome/158.0.8127.36"
+  },
+  {
+    "id": "TC-08",
+    "startedAt": "Sun Nov 29 2026 21:33:51 GMT+0500 (Pakistan Standard Time)",
+    "observed": {
+      "path": "/login",
+      "alert": "Invalid email or password",
+      "emailValidation": ""
+    },
+    "requests": [
+      "POST /login -> 401"
+    ],
+    "browser": "Chrome/158.0.8127.36"
+  },
+  {
+    "id": "TC-09",
+    "startedAt": "Sun Nov 29 2026 21:33:55 GMT+0500 (Pakistan Standard Time)",
+    "observed": {
+      "path": "/dashboard",
+      "greeting": "Good evening, Test. Nothing left to do."
+    },
+    "requests": [
+      "POST /login -> 200",
+      "GET /tasks -> 200",
+      "GET /me -> 200",
+      "GET /tasks -> 200",
+      "GET /me -> 200"
+    ],
+    "browser": "Chrome/158.0.8127.36"
+  },
+  {
+    "id": "TC-10",
+    "startedAt": "Sun Nov 29 2026 21:33:58 GMT+0500 (Pakistan Standard Time)",
+    "observed": {
+      "yesterday": "2026-11-28",
+      "later": "2026-12-09",
+      "steps": [
+        {
+          "step": 1,
+          "state": "Overdue",
+          "tabs": "All 1, Pending 1, Overdue 1, Completed 0"
+        },
+        {
+          "step": 2,
+          "state": "Completed",
+          "tabs": "All 1, Pending 0, Overdue 0, Completed 1"
+        },
+        {
+          "step": 3,
+          "state": "Overdue",
+          "tabs": "All 1, Pending 1, Overdue 1, Completed 0"
+        },
+        {
+          "step": 4,
+          "state": "Pending",
+          "tabs": "All 1, Pending 1, Overdue 0, Completed 0"
+        },
+        {
+          "step": 5,
+          "state": "Completed",
+          "tabs": "All 1, Pending 0, Overdue 0, Completed 1"
+        },
+        {
+          "step": 6,
+          "state": "Pending",
+          "tabs": "All 1, Pending 1, Overdue 0, Completed 0"
+        },
+        {
+          "step": 7,
+          "state": "Overdue",
+          "tabs": "All 1, Pending 1, Overdue 1, Completed 0"
+        },
+        {
+          "step": 8,
+          "state": "Overdue",
+          "tabs": "All 1, Pending 1, Overdue 1, Completed 0"
+        },
+        {
+          "step": 9,
+          "state": "Removed",
+          "tabs": "All 0, Pending 0, Overdue 0, Completed 0"
+        }
+      ]
+    },
+    "requests": [
+      "GET /tasks -> 200",
+      "GET /me -> 200",
+      "GET /tasks -> 200",
+      "GET /me -> 200",
+      "POST /tasks -> 200",
+      "PATCH /tasks/1/toggle -> 200",
+      "PATCH /tasks/1/toggle -> 200",
+      "PUT /tasks/1 -> 200",
+      "PATCH /tasks/1/toggle -> 200",
+      "PATCH /tasks/1/toggle -> 200",
+      "PUT /tasks/1 -> 200",
+      "DELETE /tasks/1 -> 200"
+    ],
+    "browser": "Chrome/158.0.8127.36"
+  },
+  {
+    "id": "TC-11",
+    "startedAt": "Sun Nov 29 2026 21:34:10 GMT+0500 (Pakistan Standard Time)",
+    "observed": {
+      "firstLogin": "/dashboard",
+      "added": [
+        "OS Lab Report",
+        "Read chapter 5"
+      ],
+      "aShowsDueIn2Days": true,
+      "search": [
+        "OS Lab Report"
+      ],
+      "sortedByPriority": [
+        "OS Lab Report",
+        "Read chapter 5"
+      ],
+      "completedSection": [
+        "OS Lab Report"
+      ],
+      "dashboardWhileLoggedOut": "/login",
+      "finalA": "Completed",
+      "finalB": "Pending"
+    },
+    "requests": [
+      "GET /tasks -> 200",
+      "GET /me -> 200",
+      "GET /tasks -> 200",
+      "GET /me -> 200",
+      "POST /register -> 200",
+      "POST /login -> 200",
+      "GET /tasks -> 200",
+      "GET /me -> 200",
+      "GET /tasks -> 200",
+      "GET /me -> 200",
+      "POST /tasks -> 200",
+      "POST /tasks -> 200",
+      "PATCH /tasks/1/toggle -> 200",
+      "POST /login -> 200",
+      "GET /tasks -> 200",
+      "GET /me -> 200",
+      "GET /tasks -> 200",
+      "GET /me -> 200"
+    ],
+    "browser": "Chrome/158.0.8127.36"
+  },
+  {
+    "id": "TC-12",
+    "startedAt": "Sun Nov 29 2026 21:34:26 GMT+0500 (Pakistan Standard Time)",
+    "observed": {
+      "registerLength": 40,
+      "afterRegister": "/login",
+      "registerAlert": "",
+      "created": true,
+      "loginLength": 36,
+      "afterLogin": "/dashboard",
+      "loginAlert": "",
+      "greeting": "Good evening, Unicode. Nothing left to do."
+    },
+    "requests": [
+      "GET /tasks -> 200",
+      "GET /me -> 200",
+      "GET /tasks -> 200",
+      "GET /me -> 200",
+      "POST /register -> 200",
+      "POST /login -> 200",
+      "GET /tasks -> 200",
+      "GET /me -> 200",
+      "GET /tasks -> 200",
+      "GET /me -> 200"
+    ],
+    "browser": "Chrome/158.0.8127.36"
+  }
+]

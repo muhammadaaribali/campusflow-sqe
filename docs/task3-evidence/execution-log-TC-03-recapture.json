@@ -1,0 +1,15 @@
+[
+  {
+    "id": "TC-03",
+    "startedAt": "Sun Nov 29 2026 21:35:06 GMT+0500 (Pakistan Standard Time)",
+    "observed": {
+      "path": "/register",
+      "hint": "1 more characters needed",
+      "browserMessage": "Please lengthen this text to 8 characters or more (you are currently using 7 characters).",
+      "alert": "",
+      "accountExists": false
+    },
+    "requests": [],
+    "browser": "Chrome/158.0.8127.36"
+  }
+]
